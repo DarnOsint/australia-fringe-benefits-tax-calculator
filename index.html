@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FBT Calculator Australia 2025 | Fringe Benefits Tax Estimator</title>
+  <meta name="description" content="Free Australian Fringe Benefits Tax (FBT) calculator for 2024-25. Calculate FBT for car, loan, expense payment, property and residual benefits. Accurate gross-up rates, 47% FBT rate, EV exemption check." />
+  <meta name="keywords" content="FBT calculator, fringe benefits tax Australia, FBT 2025, car benefit tax, loan benefit FBT, gross-up rate, ATO FBT, FBT year 2024-25" />
+  <meta name="author" content="DarnOsint" />
+  <meta property="og:title" content="FBT Calculator Australia 2025 | Fringe Benefits Tax Estimator" />
+  <meta property="og:description" content="Free, accurate FBT calculator for the 2024-25 Australian tax year. Covers car, loan, expense, property and residual benefits with EV exemption check." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://DarnOsint.github.io/australia-fringe-benefits-tax-calculator" />
+  <link rel="canonical" href="https://DarnOsint.github.io/australia-fringe-benefits-tax-calculator" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <span class="logo-icon">🧮</span>
+        <span class="logo-text">FBT Calculator</span>
+      </div>
+      <div class="header-meta">
+        <span class="badge">2024–25 FBT Year</span>
+        <span class="badge badge-rate">FBT Rate: 47%</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="hero">
+      <h1>Australia Fringe Benefits Tax Calculator 2025</h1>
+      <p class="hero-sub">Accurate FBT estimates for the <strong>2024–25 FBT year</strong> (1 April 2024 – 31 March 2025). Supports car, loan, expense payment, property and residual benefits.</p>
+    </section>
+
+    <div class="calculator-layout">
+      <!-- LEFT: Inputs -->
+      <div class="card input-card">
+        <h2 class="card-title">Benefit Details</h2>
+
+        <!-- Benefit Type -->
+        <div class="form-group">
+          <label for="benefitType">Benefit Type</label>
+          <select id="benefitType">
+            <option value="car_statutory">Car Benefit — Statutory Method</option>
+            <option value="car_operating">Car Benefit — Operating Cost Method</option>
+            <option value="loan">Loan Benefit</option>
+            <option value="expense">Expense Payment Benefit</option>
+            <option value="property">Property Benefit</option>
+            <option value="residual">Residual Benefit</option>
+          </select>
+          <span class="field-hint" id="benefitTypeHint">Statutory fraction of 20% applies uniformly (post-2014 rules)</span>
+        </div>
+
+        <!-- CAR STATUTORY FIELDS -->
+        <div id="fields-car_statutory" class="benefit-fields">
+          <div class="form-group">
+            <label for="carBaseValue">Vehicle Base Value (GST-inclusive) <span class="aud">$</span></label>
+            <input type="number" id="carBaseValue" placeholder="e.g. 45000" min="0" step="100" />
+            <span class="field-hint">GST-inclusive purchase price or market value if employer-owned</span>
+          </div>
+          <div class="form-group">
+            <label for="carDaysPrivate">Days of Private Use</label>
+            <input type="number" id="carDaysPrivate" placeholder="e.g. 365" min="0" max="366" step="1" value="365" />
+            <span class="field-hint">Number of days available for private use during the FBT year</span>
+          </div>
+          <div class="form-group ev-check-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="evExemption" />
+              <span>This is a Battery EV / Hydrogen FC EV / PHEV eligible for FBT exemption</span>
+            </label>
+            <span class="field-hint">Applies to vehicles under the LCT threshold of <strong>$89,332</strong>. PHEVs exempt until 1 April 2025.</span>
+          </div>
+        </div>
+
+        <!-- CAR OPERATING COST FIELDS -->
+        <div id="fields-car_operating" class="benefit-fields hidden">
+          <div class="form-group">
+            <label for="carTotalOpCosts">Total Operating Costs for FBT Year <span class="aud">$</span></label>
+            <input type="number" id="carTotalOpCosts" placeholder="e.g. 12000" min="0" step="100" />
+            <span class="field-hint">Fuel, insurance, repairs, registration, depreciation — all costs</span>
+          </div>
+          <div class="form-group">
+            <label for="carPrivateUsePct">Private Use Percentage (%)</label>
+            <input type="number" id="carPrivateUsePct" placeholder="e.g. 30" min="0" max="100" step="0.1" />
+            <span class="field-hint">Substantiated by logbook. Must be kept for at least 12 continuous weeks.</span>
+          </div>
+          <div class="form-group">
+            <label for="carEmployeePaymentPct">Employee Payment as % of Operating Costs (%)</label>
+            <input type="number" id="carEmployeePaymentPct" placeholder="e.g. 0" min="0" max="100" step="0.1" value="0" />
+            <span class="field-hint">Percentage of total operating costs paid directly by the employee</span>
+          </div>
+        </div>
+
+        <!-- LOAN FIELDS -->
+        <div id="fields-loan" class="benefit-fields hidden">
+          <div class="form-group">
+            <label for="loanAmount">Loan Amount Outstanding (average) <span class="aud">$</span></label>
+            <input type="number" id="loanAmount" placeholder="e.g. 50000" min="0" step="100" />
+            <span class="field-hint">Average daily balance of the loan during the FBT year</span>
+          </div>
+          <div class="form-group">
+            <label for="loanRateEmployee">Interest Rate Actually Charged to Employee (%)</label>
+            <input type="number" id="loanRateEmployee" placeholder="e.g. 0" min="0" max="30" step="0.01" value="0" />
+            <span class="field-hint">2024–25 ATO benchmark rate is <strong>8.77% p.a.</strong> Taxable value = difference</span>
+          </div>
+        </div>
+
+        <!-- EXPENSE PAYMENT FIELDS -->
+        <div id="fields-expense" class="benefit-fields hidden">
+          <div class="form-group">
+            <label for="expenseAmount">Amount Paid by Employer <span class="aud">$</span></label>
+            <input type="number" id="expenseAmount" placeholder="e.g. 2000" min="0" step="10" />
+            <span class="field-hint">Total expense payment made by employer on employee's behalf</span>
+          </div>
+          <div class="form-group">
+            <label>GST Credit Entitlement</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="expenseGST" value="type1" checked />
+                <span>Type 1 — GST creditable (employer can claim GST credit)</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="expenseGST" value="type2" />
+                <span>Type 2 — No GST credit (no GST in transaction)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPERTY FIELDS -->
+        <div id="fields-property" class="benefit-fields hidden">
+          <div class="form-group">
+            <label for="propertyValue">Market Value of Property <span class="aud">$</span></label>
+            <input type="number" id="propertyValue" placeholder="e.g. 5000" min="0" step="10" />
+            <span class="field-hint">GST-inclusive market value of property provided</span>
+          </div>
+          <div class="form-group">
+            <label>GST Credit Entitlement</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="propertyGST" value="type1" checked />
+                <span>Type 1 — GST creditable</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="propertyGST" value="type2" />
+                <span>Type 2 — No GST credit</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESIDUAL FIELDS -->
+        <div id="fields-residual" class="benefit-fields hidden">
+          <div class="form-group">
+            <label for="residualValue">Taxable Value of Residual Benefit <span class="aud">$</span></label>
+            <input type="number" id="residualValue" placeholder="e.g. 3000" min="0" step="10" />
+            <span class="field-hint">The notional value or cost to employer of the benefit</span>
+          </div>
+          <div class="form-group">
+            <label>GST Credit Entitlement</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="residualGST" value="type1" checked />
+                <span>Type 1 — GST creditable</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="residualGST" value="type2" />
+                <span>Type 2 — No GST credit</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMPLOYEE CONTRIBUTION (shown for most types) -->
+        <div id="employeeContribSection" class="form-group contrib-section">
+          <label for="employeeContrib">Employee Contribution (after-tax) <span class="aud">$</span></label>
+          <input type="number" id="employeeContrib" placeholder="e.g. 0" min="0" step="10" value="0" />
+          <span class="field-hint">Amount paid by employee from after-tax income to reduce FBT liability</span>
+        </div>
+
+        <button class="btn-calculate" id="calculateBtn">Calculate FBT</button>
+        <button class="btn-reset" id="resetBtn">Reset</button>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="card results-card" id="resultsCard">
+        <h2 class="card-title">FBT Results</h2>
+
+        <div id="evExemptBanner" class="ev-exempt-banner hidden">
+          <span class="ev-icon">⚡</span>
+          <div>
+            <strong>EV Exemption Applies</strong>
+            <p>This vehicle qualifies for FBT exemption. <strong>No FBT is payable.</strong> However, the reportable fringe benefit amount must still appear on the employee's income statement.</p>
+          </div>
+        </div>
+
+        <div id="resultsContent">
+          <div class="results-placeholder">
+            <div class="placeholder-icon">📊</div>
+            <p>Enter your benefit details and click <strong>Calculate FBT</strong> to see your results.</p>
+          </div>
+        </div>
+
+        <div id="resultsTable" class="results-table hidden">
+          <div class="result-row highlight-row">
+            <span class="result-label">Taxable Value</span>
+            <span class="result-value" id="rTaxableValue">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Gross-Up Type</span>
+            <span class="result-value" id="rGrossUpType">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Gross-Up Rate</span>
+            <span class="result-value" id="rGrossUpRate">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Grossed-Up Amount</span>
+            <span class="result-value" id="rGrossedUp">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">FBT Rate</span>
+            <span class="result-value">47%</span>
+          </div>
+          <div class="result-row highlight-row">
+            <span class="result-label">FBT Payable (before contribution)</span>
+            <span class="result-value result-fbt" id="rFBTPayable">—</span>
+          </div>
+          <div class="result-row" id="contribRow">
+            <span class="result-label">Employee Contribution Reduction</span>
+            <span class="result-value result-green" id="rContribReduction">—</span>
+          </div>
+          <div class="result-row total-row" id="netFBTRow">
+            <span class="result-label">Net FBT After Contributions</span>
+            <span class="result-value result-total" id="rNetFBT">—</span>
+          </div>
+          <div class="result-row" id="rfbtYear">
+            <span class="result-label">FBT Year</span>
+            <span class="result-value">1 April 2024 – 31 March 2025</span>
+          </div>
+        </div>
+
+        <div id="calcBreakdown" class="calc-breakdown hidden">
+          <h3>Calculation Breakdown</h3>
+          <pre id="breakdownText"></pre>
+        </div>
+
+        <div id="refData" class="ref-data hidden">
+          <h3>Reference Rates Used</h3>
+          <table class="ref-table">
+            <tr><td>FBT Rate</td><td><strong>47%</strong></td></tr>
+            <tr><td>Type 1 Gross-Up Rate</td><td><strong>2.0802</strong></td></tr>
+            <tr><td>Type 2 Gross-Up Rate</td><td><strong>1.8868</strong></td></tr>
+            <tr id="refLoanRow" class="hidden"><td>Loan Benchmark Rate</td><td><strong>8.77% p.a.</strong></td></tr>
+            <tr id="refLCTRow" class="hidden"><td>LCT Threshold (EV)</td><td><strong>$89,332</strong></td></tr>
+          </table>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Disclaimer:</strong> This calculator provides estimates only and is not tax advice. Consult a registered tax agent or the ATO for authoritative guidance.
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Section -->
+    <section class="info-section">
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>What is FBT?</h3>
+          <p>Fringe Benefits Tax (FBT) is a tax employers pay on certain non-cash benefits provided to employees or their associates. It is separate from income tax and is paid by the employer, not the employee.</p>
+        </div>
+        <div class="info-card">
+          <h3>FBT Year & Rate</h3>
+          <p>The FBT year runs <strong>1 April to 31 March</strong>. For 2024–25, the FBT rate is <strong>47%</strong>, applied to the grossed-up taxable value of the benefit.</p>
+        </div>
+        <div class="info-card">
+          <h3>Gross-Up Rates</h3>
+          <p><strong>Type 1 (2.0802):</strong> Used when the employer is entitled to a GST credit.<br /><strong>Type 2 (1.8868):</strong> Used when no GST credit is available.</p>
+        </div>
+        <div class="info-card">
+          <h3>EV Exemption</h3>
+          <p>Battery EVs, hydrogen fuel cell EVs, and PHEVs (until 1 April 2025) with a value under the LCT threshold of <strong>$89,332</strong> are exempt from FBT but must be reported on income statements.</p>
+        </div>
+        <div class="info-card">
+          <h3>Car Benefit</h3>
+          <p>The statutory fraction is a flat <strong>20%</strong> for all cars (post-2014 reform). Taxable value = base value × 20% × (days private use ÷ 365) minus employee contributions.</p>
+        </div>
+        <div class="info-card">
+          <h3>Loan Benchmark Rate</h3>
+          <p>For 2024–25, the ATO benchmark interest rate is <strong>8.77% p.a.</strong> FBT applies on the difference between the benchmark and actual interest charged to the employee.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="donate-section">
+      <h2>Support This Free Tool</h2>
+      <p>If this calculator saved you time or money, please consider a small donation to keep it free for everyone.</p>
+      <div class="donate-addresses">
+        <div class="donate-item">
+          <span class="donate-label">Bitcoin (BTC)</span>
+          <code class="donate-addr">bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code>
+        </div>
+        <div class="donate-item">
+          <span class="donate-label">Solana (SOL)</span>
+          <code class="donate-addr">DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>FBT Calculator Australia 2025 &mdash; <a href="https://DarnOsint.github.io/australia-fringe-benefits-tax-calculator" target="_blank" rel="noopener">DarnOsint.github.io</a></p>
+      <p class="footer-links">
+        <a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax" target="_blank" rel="noopener noreferrer">ATO FBT Guide</a> &bull;
+        <a href="https://github.com/DarnOsint/australia-fringe-benefits-tax-calculator" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+        MIT License &bull; &copy; 2025 DarnOsint
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
